@@ -747,27 +747,27 @@ przycisk22.addEventListener("click", async function ()
 let przycisk23 = document.getElementById("button23_dodaj");
 przycisk23.addEventListener("click", async function ()
 {
-    const odpowiedz = await fetch("sesja.php?typ=swiatla");
+    const odpowiedz = await fetch("sesja.php?typ=pola_magnetycznego");
     const ile = parseInt(await odpowiedz.text());
 
-    const div = document.getElementById("jednostki_ladunku");
+    const div = document.getElementById("jednostki_pola_magnetycznego");
     const input = document.createElement("input");
 
     input.type = "number";
     input.placeholder = "Wprowadź liczbę";
-    input.id = `number${ile + 2}_swiatla`;
+    input.id = `number${ile + 2}_pola_magnetycznego`;
     
     const select = document.createElement("select");
-    select.id = `jednostka${ile + 2}_ladunek`;
+    select.id = `jednostka${ile + 2}_pola_magnetycznego`;
     select.innerHTML = `
-    <option value="cd">kandela</option>
-    <option value="lm">lumen</option>
-    <option value="lx">luks</option>
+    <option value="T">tesla</option>
+    <option value="mT">mili tesla</option>
+    <option value="G">gauss</option>
     `;
     div.appendChild(input);
     div.appendChild(select);
     div.appendChild(document.createElement("br"));
-});
+})
 
 async function przelicznik_dlugosci(input) {
     const inputy_dlugosc = document.querySelectorAll('#jednostki_dlugosci input[type="number"]');
@@ -2450,48 +2450,49 @@ async function przelicznik_ladunku(input) {
     }
 }
 
-async function przelicznik_swiatla(input) {
-    const inputy_swiatla= document.querySelectorAll('#jednostki_swiatla input[type="number"]');   
+async function przelicznik_pola_magnetycznego(input) {
+    const inputy_pola_magnetycznego= document.querySelectorAll('#jednostki_pola_magnetycznego input[type="number"]');   
 
-    let jednostki_swiatla = {
-        "cd": 1,
-
+    let jednostki_pola_magnetycznego = {
+        "T": 1,
+        "mT": 0.001,
+        "G": 0.0001
     };
 
     const numer_id = input.id.match(/\d+/)[0];
-    const jednostka_pobrana = document.getElementById(`jednostka${numer_id}_swiatla`);
+    const jednostka_pobrana = document.getElementById(`jednostka${numer_id}_pola_magnetycznego`);
     const wartosc = parseFloat(input.value);
 
     if (isNaN(wartosc)) return;
 
-    let kulomby;
+    let tesla;
     switch (jednostka_pobrana.value) {
-        case "cd":
-            kulomby = wartosc * jednostki_swiatla["cd"];
-            break; 
-        case "mC":
-            kulomby = wartosc * jednostki_swiatla["mC"];
+        case "T":
+            tesla = wartosc * jednostki_pola_magnetycznego["T"];
             break;
-        case "µC":
-            kulomby = wartosc * jednostki_swiatla["µC"];
+        case "mT":
+            tesla = wartosc * jednostki_pola_magnetycznego["mT"];
+            break;
+        case "G":
+            tesla = wartosc * jednostki_pola_magnetycznego["G"];
             break;
     }
 
-    for (let i = 1; i <= inputy_ladunku.length; i++) {
-        const jednostka_zmiana = document.getElementById(`jednostka${i}_swiatla`);
+    for (let i = 1; i <= inputy_pola_magnetycznego.length; i++) {
+        const jednostka_zmiana = document.getElementById(`jednostka${i}_pola_magnetycznego`);
         let wynik = 0;
         switch (jednostka_zmiana.value) {
-            case "cd":
-                wynik = kulomby / jednostki_ladunku["cd"];
-                document.getElementById(`number${i}_swiatla`).value = wynik;
+            case "T":
+                wynik = tesla / jednostki_pola_magnetycznego["T"];
+                document.getElementById(`number${i}_pola_magnetycznego`).value = wynik;
                 break;
-            case "mC":
-                wynik = kulomby / jednostki_ladunku["mC"];
-                document.getElementById(`number${i}_swiatla`).value = wynik;
+            case "mT":
+                wynik = tesla / jednostki_pola_magnetycznego["mT"];
+                document.getElementById(`number${i}_pola_magnetycznego`).value = wynik;
                 break;
-            case "µC":
-                wynik = kulomby / jednostki_ladunku["µC"];
-                document.getElementById(`number${i}_swiatla`).value = wynik;
+            case "G":
+                wynik = tesla / jednostki_pola_magnetycznego["G"];
+                document.getElementById(`number${i}_pola_magnetycznego`).value = wynik;
                 break;
         }
     }
@@ -2591,6 +2592,9 @@ document.addEventListener("input", function(e){
             break;
         case "przelicznik_swiatla":
             przelicznik_swiatla(e.target);
+            break;
+        case "przelicznik_pola_magnetycznego":
+            przelicznik_pola_magnetycznego(e.target);
             break;
     }
 

@@ -1240,39 +1240,38 @@
             </form>
         </div>
 
-        <div class="przelicznik" id="przelicznik_swiatla">
-            <h3>przelicznik swiatla</h3>
-            <form action="index.php" method="post" name="przelicznik_swiatla">
-                <div id="jednostki_swiatla">
+        <div class="przelicznik" id="przelicznik_pola_magnetycznego">
+            <h3>przelicznik pola magnetycznego</h3>
+            <form action="index.php" method="post" name="przelicznik_pola_magnetycznego">
+                <div id="jednostki_pola_magnetycznego">
                     <?php
-                    if(!isset($_SESSION["swiatla"]))
+                    if(!isset($_SESSION["pola_magnetycznego"]))
                     {
-                        $_SESSION["swiatla"]=0;
+                        $_SESSION["pola_magnetycznego"]=0;
                     }
                 ?>
-            <input type="number" id="number1_swiatla" placeholder="Wprowadź liczbę">
-            <select id="jednostka1_swiatla" class="jednostki">
-                <option value="cd"<?= zaznaczona("swiatla", 1, "cd", "cd") ?>>kandela</option>
-                <option value="lm"<?= zaznaczona("swiatla", 1, "lm", "cd") ?>>lumen</option>
-                <option value="lx"<?= zaznaczona("swiatla", 1, "lx", "cd") ?>>luks</option>
+            <input type="number" id="number1_pola_magnetycznego" placeholder="Wprowadź liczbę">
+            <select id="jednostka1_pola_magnetycznego" class="jednostki">
+                <option value="T"<?= zaznaczona("pola_magnetycznego", 1, "T", "T") ?>>tesla</option>
+                <option value="mT"<?= zaznaczona("pola_magnetycznego", 1, "mT", "T") ?>>mili tesla</option>
+                <option value="G"<?= zaznaczona("pola_magnetycznego", 1, "G", "T") ?>>gauss</option>
             </select><br>
 
-            <input type="number" id="number2_swiatla" placeholder="Wprowadź liczbę">
-            <select id="jednostka2_swiatla" class="jednostki">
-                <option value="cd"<?= zaznaczona("swiatla", 2, "cd", "cd") ?>>kandela</option>
-                <option value="lm"<?= zaznaczona("swiatla", 2, "lm", "cd") ?>>lumen</option>
-                <option value="lx"<?= zaznaczona("swiatla", 2, "lx", "cd") ?>>luks</option>
-
+            <input type="number" id="number2_pola_magnetycznego" placeholder="Wprowadź liczbę">
+            <select id="jednostka2_pola_magnetycznego" class="jednostki">
+                <option value="T"<?= zaznaczona("pola_magnetycznego", 2, "T", "T") ?>>tesla</option>
+                <option value="mT"<?= zaznaczona("pola_magnetycznego", 2, "mT", "T") ?>>mili tesla</option>
+                <option value="G"<?= zaznaczona("pola_magnetycznego", 2, "G", "T") ?>>gauss</option>
             </select><br>
             <?php
-                for($i=0;$i<($_SESSION["swiatla"] ?? 0);$i++)
+                for($i=0;$i<($_SESSION["pola_magnetycznego"] ?? 0);$i++)
                     {
             ?>
-                <input type="number" id="number<?= $i + 3 ?>_swiatla" placeholder="Wprowadź liczbę">
-                <select id="jednostka<?= $i + 3 ?>_swiatla" class="jednostki">
-                <option value="cd"<?= zaznaczona("swiatla", $i + 3, "cd", "cd") ?>>kandela</option>
-                <option value="lm"<?= zaznaczona("swiatla", $i + 3, "lm", "cd") ?>>lumen</option>
-                <option value="lx"<?= zaznaczona("swiatla", $i + 3, "lx", "cd") ?>>luks</option>
+                <input type="number" id="number<?= $i + 3 ?>_pola_magnetycznego" placeholder="Wprowadź liczbę">
+                <select id="jednostka<?= $i + 3 ?>_pola_magnetycznego" class="jednostki">
+                <option value="T"<?= zaznaczona("pola_magnetycznego", $i + 3, "T", "T") ?>>tesla</option>
+                <option value="mT"<?= zaznaczona("pola_magnetycznego", $i + 3, "mT", "T") ?>>mili tesla</option>
+                <option value="G"<?= zaznaczona("pola_magnetycznego", $i + 3, "G", "T") ?>>gauss</option>
                 </select><br>
             <?php
                     }
