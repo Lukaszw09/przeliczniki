@@ -2498,6 +2498,22 @@ async function przelicznik_pola_magnetycznego(input) {
     }
 }
 
+async function przelicznik_skali(input)
+{   
+
+    const numer_id = input.id.match(/\d+/)[0];
+    const jednostka_pobrana = document.getElementById(`jednostka${numer_id}_pola_magnetycznego`);
+    const wartosc = parseFloat(input.value);
+
+    if (isNaN(wartosc)) return;
+
+    let rzecz;
+    let sklala;
+    let licz_skala;
+
+    
+}
+
 document.addEventListener("input", function(e){
 
     if(!e.target.matches("input[type='number']"))
@@ -2590,12 +2606,12 @@ document.addEventListener("input", function(e){
         case "przelicznik_ladunku":
             przelicznik_ladunku(e.target);
             break;
-        case "przelicznik_swiatla":
-            przelicznik_swiatla(e.target);
-            break;
         case "przelicznik_pola_magnetycznego":
             przelicznik_pola_magnetycznego(e.target);
             break;
+        case "przelicznik_skali":
+            przelicznik_skali
+
     }
 
 

@@ -1281,6 +1281,19 @@
             </form>
         </div>
                                                     <!-- dodać api do walut -->
+
+        <div class="przelicznik", id="przelicznik_skali">
+            <form action="index.php" method="get" name="przelicznik_skali">
+                <input type="text" id="skala_1" pattern="[0-9]+:[0-9]+" placeholder="podaj skale 00:00" >
+                <input type="number" id="odleglosc_map1" placeholder="odlegosc na mapie">
+                <input type="number" id="odleglosc_rz1" placeholder="odlegosc w rzeczywistości">
+
+                <input type="text" id="skala_1" pattern="[0-9]+:[0-9]+"  placeholder="podaj skale 00:00">
+                <input type="number" id="odleglosc_map2" placeholder="odlegosc na mapie">
+                <input type="number" id="odleglosc_rz1" placeholder="odlegosc w rzeczywistości">
+            </form>
+            <button id="button24_dodaj" type="button">dodaj jednostkę</button>
+        </div>
        
     </main>
     <section class="tabela" aria-labelledby="przedrostki-tytul">
