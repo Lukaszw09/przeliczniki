@@ -30,6 +30,8 @@ przycisk.addEventListener("click", async function ()
         <option value="ft">stopa</option>
         <option value="yd">jard</option>
         <option value="mi">Mila</option>
+        <option value="kbl">kabel</option>
+        <option value="nmi">Mila morska</option>
         <option value="au">jednostka astronomiczna</option>
         <option value="ly">rok świetlny</option>
         <option value="par">parsek</option>  
@@ -1098,13 +1100,13 @@ async function przelicznik_objetosci(input) {
             case "mi³":
                 metry3 = wartosc * jednostki_objetosci["mi³"];
                 break;
-            case "gal_usa":
+            case "galusa":
                 metry3 = wartosc * jednostki_objetosci["gal_usa"];
                 break;
-            case "gal_uk":
+            case "galuk":
                 metry3 = wartosc * jednostki_objetosci["gal_uk"];
                 break;
-            case "bar":
+            case "bary":
                 metry3 = wartosc * jednostki_objetosci["bar"];
                 break;
         }
