@@ -224,9 +224,9 @@
                 <option value="cm³"<?= zaznaczona("objetosci", 1, "cm³", "m³") ?>>Centymetr sześcienny/mili litr</option>
                 <option value="mm³"<?= zaznaczona("objetosci", 1, "mm³", "m³") ?>>Milimetr sześcienny</option>
                 <option value="mi³"<?= zaznaczona("objetosci", 1, "mi³", "m³") ?>>Mila sześcienna</option>
-                <option value="gal_usa"<?= zaznaczona("objetosci", 1, "gal_usa", "m³") ?>>galon amerykański</option>
-                <option value="gal_uk"<?= zaznaczona("objetosci", 1, "gal_uk", "m³") ?>>galon brytyjski</option>
-                <option value="bar"<?= zaznaczona("objetosci", 1, "bar", "m³") ?>>barylka</option>
+                <option value="gal_usa"<?= zaznaczona("objetosci", 1, "galusa", "m³") ?>>galon amerykański</option>
+                <option value="gal_uk"<?= zaznaczona("objetosci", 1, "galuk", "m³") ?>>galon brytyjski</option>
+                <option value="bar"<?= zaznaczona("objetosci", 1, "bary", "m³") ?>>barylka</option>
             </select><br>
 
             <input type="number" id="number2_objetosci" placeholder="Wprowadź liczbę">
@@ -237,9 +237,9 @@
                 <option value="cm³"<?= zaznaczona("objetosci", 2, "cm³", "m³") ?>>Centymetr sześcienny/mili litr</option>
                 <option value="mm³"<?= zaznaczona("objetosci", 2, "mm³", "m³") ?>>Milimetr sześcienny</option>
                 <option value="mi³"<?= zaznaczona("objetosci", 2, "mi³", "m³") ?>>Mila sześcienna</option>
-                <option value="gal_usa"<?= zaznaczona("objetosci", 2, "gal_usa", "m³") ?>>galon amerykański</option>
-                <option value="gal_uk"<?= zaznaczona("objetosci", 2, "gal_uk", "m³") ?>>galon brytyjski</option>
-                <option value="bar"<?= zaznaczona("objetosci", 2, "bar", "m³") ?>>barylka</option>
+                <option value="gal_usa"<?= zaznaczona("objetosci", 2, "galusa", "m³") ?>>galon amerykański</option>
+                <option value="gal_uk"<?= zaznaczona("objetosci", 2, "galuk", "m³") ?>>galon brytyjski</option>
+                <option value="bar"<?= zaznaczona("objetosci", 2, "bary", "m³") ?>>barylka</option>
             </select><br>
             
             <?php
@@ -254,9 +254,9 @@
                 <option value="cm³"<?= zaznaczona("objetosci", $i + 3, "cm³", "m³") ?>>Centymetr sześcienny/mili litr</option>
                 <option value="mm³"<?= zaznaczona("objetosci", $i + 3, "mm³", "m³") ?>>Milimetr sześcienny</option>
                 <option value="mi³"<?= zaznaczona("objetosci", $i + 3, "mi³", "m³") ?>>Mila sześcienna</option>
-                <option value="gal_usa"<?= zaznaczona("objetosci", $i + 3, "gal_usa", "m³") ?>>galon amerykański</option>
-                <option value="gal_uk"<?= zaznaczona("objetosci", $i + 3, "gal_uk", "m³") ?>>galon brytyjski</option>
-                <option value="bar"<?= zaznaczona("objetosci", $i + 3, "bar", "m³") ?>>barylka</option>
+                <option value="gal_usa"<?= zaznaczona("objetosci", $i + 3, "galusa", "m³") ?>>galon amerykański</option>
+                <option value="gal_uk"<?= zaznaczona("objetosci", $i + 3, "galuk", "m³") ?>>galon brytyjski</option>
+                <option value="bar"<?= zaznaczona("objetosci", $i + 3, "bary", "m³") ?>>barylka</option>
             </select><br>
             <?php
                     }
